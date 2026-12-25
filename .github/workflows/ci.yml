@@ -1,0 +1,64 @@
+name: HISN CI — Multi-Stack Interop, Audit & Skill Governance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hisn-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python cryptography
+        run: pip install cryptography
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup .NET 8 & .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Skill Self-Verification
+        run: python scripts/hisn_self_verify.py
+
+      - name: Python Vectors, Template, Full Auditor (Canary/SARIF/SCA) & Governance Tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Node.js Cross-Language Golden Interop Tests (Offline + Online O1)
+        run: |
+          node tests/test_node_interop.mjs
+          node tests/test_online_o1_node_interop.mjs
+
+      - name: Build Multi-Target .NET Library, Owner CLI & Owner WPF GUI
+        run: |
+          dotnet build templates/dotnet-multi/Hisn.Licensing/Hisn.Licensing.csproj -c Release
+          dotnet build templates/dotnet-multi/Hisn.LicenseManager.Cli/Hisn.LicenseManager.Cli.csproj -c Release
+          dotnet build templates/dotnet-multi/Hisn.LicenseManager.Gui/Hisn.LicenseManager.Gui.csproj -c Release
+
+      - name: Run .NET 10, .NET 8 & .NET Framework 4.8 (RSACng + CNG AES-GCM + Online O1) Golden Interop Tests
+        run: |
+          dotnet build tests/dotnet_interop/Hisn.DotNetInterop.csproj -c Release
+          tests/dotnet_interop/bin/Release/net10.0-windows/Hisn.DotNetInterop.exe test-vectors
+          tests/dotnet_interop/bin/Release/net8.0-windows/Hisn.DotNetInterop.exe test-vectors
+          tests/dotnet_interop/bin/Release/net48/Hisn.DotNetInterop.exe test-vectors

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-license-payload.v1.schema.json",
+  "title": "HISN License Payload v1",
+  "description": "Signed payload inside HISN-LIC-V1. Unknown fields are ignored forward-compatibly within schemaVersion 1; unknown schemaVersion MUST fail closed.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "productId",
+    "productName",
+    "publisher",
+    "licenseId",
+    "licenseType",
+    "hwidVersion",
+    "hwidMatchPolicy",
+    "hwidHash",
+    "hwidComponents",
+    "issuedAtUtc",
+    "notBeforeUtc",
+    "expiresAtUtc",
+    "features",
+    "customer"
+  ],
+  "$defs": {
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nullableSha256Hex": {
+      "oneOf": [
+        { "$ref": "#/$defs/sha256Hex" },
+        { "type": "null" }
+      ]
+    },
+    "hwidComponentsAtLeast3": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "a": { "$ref": "#/$defs/nullableSha256Hex", "description": "Domain-separated SHA-256 of SMBIOS System UUID / BaseBoard Serial." },
+        "b": { "$ref": "#/$defs/nullableSha256Hex", "description": "Domain-separated SHA-256 of OS MachineGuid / machine-id / IOPlatformUUID." },
+        "c": { "$ref": "#/$defs/nullableSha256Hex", "description": "Domain-separated SHA-256 of CPU Signature." },
+        "d": { "$ref": "#/$defs/nullableSha256Hex", "description": "Domain-separated SHA-256 of Primary OS Disk Serial." }
+      },
+      "anyOf": [
+        { "required": ["a", "b", "c"], "properties": { "a": { "$ref": "#/$defs/sha256Hex" }, "b": { "$ref": "#/$defs/sha256Hex" }, "c": { "$ref": "#/$defs/sha256Hex" } } },
+        { "required": ["a", "b", "d"], "properties": { "a": { "$ref": "#/$defs/sha256Hex" }, "b": { "$ref": "#/$defs/sha256Hex" }, "d": { "$ref": "#/$defs/sha256Hex" } } },
+        { "required": ["a", "c", "d"], "properties": { "a": { "$ref": "#/$defs/sha256Hex" }, "c": { "$ref": "#/$defs/sha256Hex" }, "d": { "$ref": "#/$defs/sha256Hex" } } },
+        { "required": ["b", "c", "d"], "properties": { "b": { "$ref": "#/$defs/sha256Hex" }, "c": { "$ref": "#/$defs/sha256Hex" }, "d": { "$ref": "#/$defs/sha256Hex" } } }
+      ]
+    },
+    "hwidComponentsAll4": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a", "b", "c", "d"],
+      "properties": {
+        "a": { "$ref": "#/$defs/sha256Hex" },
+        "b": { "$ref": "#/$defs/sha256Hex" },
+        "c": { "$ref": "#/$defs/sha256Hex" },
+        "d": { "$ref": "#/$defs/sha256Hex" }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "description": "Strict payload schema version. Clients implementing v1 MUST reject higher/unknown versions fail-closed."
+    },
+    "productId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{2,64}$",
+      "description": "Immutable machine-readable product identifier."
+    },
+    "productName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "licenseId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{8,128}$",
+      "description": "Unique license identifier."
+    },
+    "licenseType": {
+      "type": "string",
+      "enum": ["Perpetual", "TimeLimited", "Trial"]
+    },
+    "hwidVersion": {
+      "const": "v1"
+    },
+    "hwidMatchPolicy": {
+      "type": "string",
+      "enum": ["anchored_v1", "strict"],
+      "description": "anchored_v1 accepts (a + >=1 of b,c,d) or (b+c+d); if a was absent at issuance requires (b+c+d). strict requires all 4."
+    },
+    "hwidHash": {
+      "$ref": "#/$defs/sha256Hex",
+      "description": "Composite SHA-256 hash for display and audit logging only; NOT used for anchored_v1 matching."
+    },
+    "hwidComponents": {
+      "$ref": "#/$defs/hwidComponentsAtLeast3"
+    },
+    "issuedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notBeforeUtc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Recommended to be issuedAtUtc - 15 minutes to absorb minor client clock skew."
+    },
+    "expiresAtUtc": {
+      "oneOf": [
+        { "type": "string", "format": "date-time" },
+        { "type": "null" }
+      ]
+    },
+    "minAppVersion": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$" },
+        { "type": "null" }
+      ]
+    },
+    "maxAppMajorVersion": {
+      "oneOf": [
+        { "type": "integer", "minimum": 1 },
+        { "type": "null" }
+      ]
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "edition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "customer": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "email": { "type": "string", "maxLength": 254 },
+        "organization": { "type": "string", "maxLength": 160 }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Signed customer/issuer notes; any modification invalidates the envelope signature."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "licenseType": { "const": "Perpetual" } } },
+      "then": { "properties": { "expiresAtUtc": { "type": "null" } } },
+      "else": { "properties": { "expiresAtUtc": { "type": "string", "format": "date-time" } } }
+    },
+    {
+      "if": { "properties": { "hwidMatchPolicy": { "const": "strict" } } },
+      "then": { "properties": { "hwidComponents": { "$ref": "#/$defs/hwidComponentsAll4" } } }
+    }
+  ]
+}

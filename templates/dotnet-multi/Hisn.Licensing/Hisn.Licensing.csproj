@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0-windows;net10.0-windows</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <RootNamespace>Hisn.Licensing</RootNamespace>
+    <AssemblyName>Hisn.Licensing</AssemblyName>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Secure-by-Default: ClientProtected is ALWAYS the default -->
+    <HisnBuildType Condition="'$(HisnBuildType)'==''">ClientProtected</HisnBuildType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(HisnBuildType)'=='ClientProtected'">
+    <DefineConstants>$(DefineConstants);HISN_CLIENT_PROTECTED</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(HisnBuildType)'=='OwnerUnprotected'">
+    <DefineConstants>$(DefineConstants);HISN_OWNER_UNPROTECTED</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)'=='net48'">
+    <Reference Include="System.Security" />
+    <Reference Include="System.Management" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)'!='net48'">
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.0" />
+    <PackageReference Include="System.Management" Version="9.0.0" />
+  </ItemGroup>
+
+</Project>

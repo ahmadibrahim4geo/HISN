@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-revocation-bundle.v1.schema.json",
+  "title": "HISN Signed Revocation Bundle v1 (HISN-REV-V1)",
+  "description": "Monotonic signed revocation snapshot/delta. Signing input: UTF8('HISN-REV-V1|' + alg + '|' + kid + '|' + payloadB64). expiresAtUtc governs accepting new updates only; clients keep enforcing their last applied snapshot offline.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "alg", "kid", "payloadB64", "signature"],
+  "properties": {
+    "format": { "const": "HISN-REV-V1" },
+    "alg": { "const": "RSAPSS-SHA256" },
+    "kid": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "payloadB64": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "minLength": 16 },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "minLength": 340 },
+    "serverKeyCert": { "oneOf": [{ "type": "null" }, { "type": "object" }] }
+  },
+  "$defs": {
+    "revocationPayload": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["schemaVersion", "seq", "mode", "issuedAtUtc", "expiresAtUtc", "entries"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "seq": { "type": "integer", "minimum": 1 },
+        "mode": { "type": "string", "enum": ["snapshot", "delta"] },
+        "baseSeq": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+        "issuedAtUtc": { "type": "string", "format": "date-time" },
+        "expiresAtUtc": { "type": "string", "format": "date-time" },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["targetType", "targetId", "reason", "revokedAtUtc"],
+            "properties": {
+              "targetType": { "type": "string", "enum": ["licenseId", "activationId", "entitlementId", "kid"] },
+              "targetId": { "type": "string", "minLength": 4 },
+              "reason": { "type": "string", "minLength": 1 },
+              "revokedAtUtc": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-api-error.v1.schema.json",
+  "title": "HISN Online API Error Contract v1",
+  "description": "Unsigned error response JSON. Clients MUST NEVER transition to Revoked from unsigned API errors alone; only signed HISN-REV-V1 or HISN-DENY-V1 proofs trigger Revoked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["errorCode", "messageKey", "retryAfterSeconds", "serverTimeUtc", "supportRefId"],
+  "properties": {
+    "errorCode": {
+      "type": "string",
+      "enum": [
+        "KEY_INVALID",
+        "DEVICE_LIMIT",
+        "TRANSFER_LIMIT_REACHED",
+        "REVOKED",
+        "SUBSCRIPTION_ENDED",
+        "NO_SEAT",
+        "UPDATE_REQUIRED",
+        "CLOCK_SKEW_TOO_LARGE",
+        "IDEMPOTENCY_CONFLICT",
+        "RATE_LIMITED",
+        "SERVICE_UNAVAILABLE"
+      ]
+    },
+    "messageKey": { "type": "string", "minLength": 1 },
+    "retryAfterSeconds": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+    "serverTimeUtc": { "type": "string", "format": "date-time" },
+    "supportRefId": { "type": "string", "minLength": 6, "maxLength": 64 },
+    "signedDenial": {
+      "oneOf": [{ "type": "null" }, { "type": "object" }],
+      "description": "Optional HISN-DENY-V1 cryptographic proof required before a client transitions to Revoked."
+    }
+  }
+}

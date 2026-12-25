@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-vault-meta.v1.schema.json",
+  "title": "HISN License Vault Metadata v1 (HISN-VAULT-V1)",
+  "description": "Non-secret metadata describing an encrypted owner-only HISN key vault.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "productId",
+    "kid",
+    "alg",
+    "pssSaltLength",
+    "keyBits",
+    "encryptionMode",
+    "privateKeyFile",
+    "publicKeyFile",
+    "publicKeySpkiSha256",
+    "createdAtUtc",
+    "warning"
+  ],
+  "properties": {
+    "format": {
+      "const": "HISN-VAULT-V1"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "productId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{2,64}$"
+    },
+    "kid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "alg": {
+      "const": "RSAPSS-SHA256"
+    },
+    "pssSaltLength": {
+      "const": 32
+    },
+    "keyBits": {
+      "type": "integer",
+      "enum": [2048, 4096]
+    },
+    "encryptionMode": {
+      "type": "string",
+      "enum": ["dpapi_current_user", "aes256gcm_pbkdf2"]
+    },
+    "kdf": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["algorithm", "iterations", "saltBytes", "nonceBytes", "tagBytes"],
+          "properties": {
+            "algorithm": { "const": "PBKDF2-SHA256" },
+            "iterations": { "type": "integer", "minimum": 600000 },
+            "saltBytes": { "type": "integer", "minimum": 16 },
+            "nonceBytes": { "const": 12 },
+            "tagBytes": { "const": 16 }
+          }
+        }
+      ]
+    },
+    "privateKeyFile": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+\\.hisnvault$"
+    },
+    "publicKeyFile": {
+      "const": "public_key.pem"
+    },
+    "publicKeySpkiSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "createdAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "warning": {
+      "type": "string",
+      "minLength": 10
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "encryptionMode": { "const": "aes256gcm_pbkdf2" } } },
+      "then": {
+        "required": ["kdf"],
+        "properties": { "kdf": { "type": "object" } }
+      }
+    }
+  ]
+}

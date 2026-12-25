@@ -1,0 +1,36 @@
+<!-- HISN Dual-Build MSBuild Props (Secure-by-Default: ClientProtected) -->
+<Project>
+  <PropertyGroup>
+    <!-- ALWAYS default to ClientProtected so forgetting flags never ships unprotected code -->
+    <HisnBuildType Condition="'$(HisnBuildType)'==''">ClientProtected</HisnBuildType>
+    <HisnPublicKeyPath Condition="'$(HisnPublicKeyPath)'==''">$(MSBuildProjectDirectory)\Resources\public_key.pem</HisnPublicKeyPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(HisnBuildType)'=='ClientProtected'">
+    <DefineConstants>$(DefineConstants);HISN_CLIENT_PROTECTED</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(HisnBuildType)'=='OwnerUnprotected'">
+    <DefineConstants>$(DefineConstants);HISN_OWNER_UNPROTECTED</DefineConstants>
+  </PropertyGroup>
+
+  <Target Name="HisnValidateBuildFlavor" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(HisnBuildType)'!='ClientProtected' and '$(HisnBuildType)'!='OwnerUnprotected'"
+           Text="HISN ERROR: Invalid HisnBuildType='$(HisnBuildType)'. Must be ClientProtected or OwnerUnprotected." />
+
+    <!-- Block OwnerUnprotected in CI or Release unless explicitly authorized -->
+    <Error Condition="'$(HisnBuildType)'=='OwnerUnprotected' and ('$(CI)'=='true' or '$(Configuration)'=='Release') and '$(AllowOwnerUnprotected)'!='true'"
+           Text="HISN SECURITY BLOCK: OwnerUnprotected is forbidden in CI/Release builds unless -p:AllowOwnerUnprotected=true is passed explicitly." />
+
+    <Warning Condition="'$(HisnBuildType)'=='OwnerUnprotected'"
+             Text="HISN WARNING: Building OwnerUnprotected flavor. NEVER distribute this output to clients." />
+
+    <!-- Fail-Closed when ClientProtected is missing its embedded public_key.pem -->
+    <Error Condition="'$(HisnBuildType)'=='ClientProtected' and !Exists('$(HisnPublicKeyPath)')"
+           Text="HISN FAIL-CLOSED: Missing public_key.pem at '$(HisnPublicKeyPath)'. Copy public_key.pem from your encrypted vault before building ClientProtected." />
+
+    <!-- Optional build-time kid pin verification (HISN-A08): set <HisnExpectedKid>16hex</HisnExpectedKid> -->
+    <Exec Condition="'$(HisnBuildType)'=='ClientProtected' and '$(HisnExpectedKid)'!=''"
+          Command="powershell -NoProfile -NonInteractive -Command &quot;$p = Get-Content -LiteralPath '$(HisnPublicKeyPath)' -Raw -Encoding ASCII; $m = [regex]::Match($p, '-----BEGIN PUBLIC KEY-----(.*?)-----END PUBLIC KEY-----', 'Singleline'); if (-not $m.Success) { throw 'Invalid public_key.pem' }; $der = [Convert]::FromBase64String(($m.Groups[1].Value -replace '\s+','')); $sha = [Security.Cryptography.SHA256]::Create(); $kid = ([BitConverter]::ToString($sha.ComputeHash($der)).Replace('-','').ToLowerInvariant()).Substring(0,16); $sha.Dispose(); if ($kid -ne '$(HisnExpectedKid)'.ToLowerInvariant()) { Write-Error ('HISN KID MISMATCH: public_key.pem kid=' + $kid + ' != expected $(HisnExpectedKid)'); exit 1 }&quot;" />
+  </Target>
+</Project>

@@ -1,0 +1,106 @@
+<Window x:Class="Hisn.LicenseManager.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HISN License Manager (Owner-Only) | مدير تراخيص حِصْن"
+        Height="640" Width="760" WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header & Vault Status (NO casual Generate New Key button by HISN-A08 design!) -->
+        <Border Grid.Row="0" Background="#16213E" Padding="12" CornerRadius="6" Margin="0,0,0,12">
+            <DockPanel>
+                <Button x:Name="LangToggleBtn" DockPanel.Dock="Right" Content="عربي / EN" Padding="10,4" Click="LangToggleBtn_Click"/>
+                <StackPanel>
+                    <TextBlock x:Name="TitleText" Text="HISN Owner License Manager" Foreground="White" FontSize="17" FontWeight="Bold"/>
+                    <TextBlock x:Name="VaultStatusText" Text="Checking adjacent *_LicenseVault..." Foreground="#FFD369" FontSize="12" Margin="0,4,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Vault Password (only when aes256gcm_pbkdf2) & Request Input -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock x:Name="VaultPwLabel" Text="Vault Password (if AES-256-GCM vault):" FontWeight="SemiBold"/>
+            <PasswordBox x:Name="VaultPasswordBox" Margin="0,4,0,8" Padding="4"/>
+
+            <TextBlock x:Name="RequestLabel" Text="Customer Request Code (HISNREQ1...):" FontWeight="SemiBold"/>
+            <TextBox x:Name="RequestBox" Height="56" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,4,0,8" Padding="4"/>
+        </StackPanel>
+
+        <!-- License Parameters -->
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.Column="0">
+                <TextBlock x:Name="CustomerNameLabel" Text="Customer Name:" FontWeight="SemiBold"/>
+                <TextBox x:Name="CustomerNameBox" Margin="0,4,0,8" Padding="4"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="0" Grid.Column="2">
+                <TextBlock x:Name="CustomerEmailLabel" Text="Customer Email:" FontWeight="SemiBold"/>
+                <TextBox x:Name="CustomerEmailBox" Margin="0,4,0,8" Padding="4"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="0">
+                <TextBlock x:Name="LicenseTypeLabel" Text="License Type:" FontWeight="SemiBold"/>
+                <ComboBox x:Name="LicenseTypeCombo" SelectedIndex="0" Margin="0,4,0,8">
+                    <ComboBoxItem Content="Perpetual"/>
+                    <ComboBoxItem Content="TimeLimited"/>
+                    <ComboBoxItem Content="Trial"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="2">
+                <TextBlock x:Name="DaysLabel" Text="Duration (Days):" FontWeight="SemiBold"/>
+                <TextBox x:Name="DaysBox" Text="365" Margin="0,4,0,8" Padding="4"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Grid.Column="0">
+                <TextBlock x:Name="PolicyLabel" Text="HWID Policy:" FontWeight="SemiBold"/>
+                <ComboBox x:Name="PolicyCombo" SelectedIndex="0" Margin="0,4,0,8">
+                    <ComboBoxItem Content="anchored_v1"/>
+                    <ComboBoxItem Content="strict"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Grid.Column="2">
+                <TextBlock x:Name="NotesLabel" Text="Notes (Signed):" FontWeight="SemiBold"/>
+                <TextBox x:Name="NotesBox" Margin="0,4,0,8" Padding="4"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3">
+                <TextBlock x:Name="UnlockLicenseIdLabel" Text="License ID (Only for Clock Unlock HISN-UNLOCK-V1):" FontWeight="SemiBold"/>
+                <TextBox x:Name="UnlockLicenseIdBox" Margin="0,4,0,8" Padding="4"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Output Compact Code -->
+        <DockPanel Grid.Row="3" Margin="0,0,0,10">
+            <TextBlock x:Name="OutputLabel" DockPanel.Dock="Top" Text="Generated Compact Code (HISN1 / HISNU1):" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox x:Name="OutputBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" Padding="6"/>
+        </DockPanel>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="IssueLicenseBtn" Content="Issue License" Padding="14,6" Margin="0,0,8,0" Click="IssueLicenseBtn_Click"/>
+            <Button x:Name="IssueUnlockBtn" Content="Issue Clock Unlock" Padding="14,6" Margin="0,0,8,0" Click="IssueUnlockBtn_Click"/>
+            <Button x:Name="CopyCodeBtn" Content="Copy Code" Padding="14,6" Margin="0,0,8,0" Click="CopyCodeBtn_Click"/>
+            <Button x:Name="OpenVaultBtn" Content="Open Vault Folder" Padding="14,6" Click="OpenVaultBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

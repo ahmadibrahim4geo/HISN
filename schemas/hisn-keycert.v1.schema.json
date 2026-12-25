@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-keycert.v1.schema.json",
+  "title": "HISN Server Key Certificate v1 (HISN-KEYCERT-V1)",
+  "description": "Signed by offline_root/owner_offline to authorize a rotating online server signing key for strictly pinned purposes (NEVER HISN-LIC-V1). Signing input: UTF8('HISN-KEYCERT-V1|' + alg + '|' + rootKid + '|' + payloadB64).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "alg", "rootKid", "payloadB64", "signature"],
+  "properties": {
+    "format": { "const": "HISN-KEYCERT-V1" },
+    "alg": { "const": "RSAPSS-SHA256" },
+    "rootKid": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "payloadB64": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "minLength": 16 },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "minLength": 340 }
+  },
+  "$defs": {
+    "keyCertPayload": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["schemaVersion", "kid", "publicKeySpkiB64", "alg", "purposes", "notBeforeUtc", "notAfterUtc"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kid": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+        "publicKeySpkiB64": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "minLength": 100 },
+        "alg": { "const": "RSAPSS-SHA256" },
+        "purposes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["HISN-LEASE-V1", "HISN-REV-V1", "HISN-DENY-V1", "HISN-UNLOCK-V1"]
+          }
+        },
+        "notBeforeUtc": { "type": "string", "format": "date-time" },
+        "notAfterUtc": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

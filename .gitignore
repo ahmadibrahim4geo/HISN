@@ -1,0 +1,65 @@
+# HISN — Secure .gitignore (Never commit private keys, vaults, or audit reports)
+
+# Vaults & Private Keys (strictly forbidden in Git)
+*_LicenseVault/
+*.hisnvault
+private_key*
+*private_key*
+*.key
+*.pem
+*.pfx
+*.p12
+*.snk
+*.jks
+*.keystore
+
+# Explicitly ALLOW public keys needed for reproducible builds
+!public_key.pem
+!**/public_key.pem
+!public_key.xml
+!**/public_key.xml
+!test-vectors/test_keys_DO_NOT_USE_IN_PROD.json
+
+# Note: Do NOT blanket-ignore *.enc because legitimate encrypted asset packs
+# (e.g., data_secure/files/*.enc) may use it. Block private key files explicitly:
+private_key.enc
+**/private_key.enc
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.Local.json
+
+# Audit reports (contain sensitive internal path/command maps)
+HISN_AUDIT_REPORT*
+hisn-audit-report*.json
+hisn-audit-report*.sarif
+!schemas/hisn-audit-report.v1.schema.json
+!schemas/*.schema.json
+
+# Build & runtime outputs
+bin/
+obj/
+publish/
+dist/
+out/
+TestResults/
+*.user
+*.suo
+*.cache
+
+# Python & Node
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+
+# OS & IDE noise
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

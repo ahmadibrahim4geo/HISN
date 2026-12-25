@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-lease-envelope.v1.schema.json",
+  "title": "HISN Online Lease Envelope v1 (HISN-LEASE-V1)",
+  "description": "Signed online lease envelope issued by a server key authorized via HISN-KEYCERT-V1. Signing input: UTF8('HISN-LEASE-V1|' + alg + '|' + kid + '|' + payloadB64).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "alg", "kid", "payloadB64", "signature"],
+  "properties": {
+    "format": { "const": "HISN-LEASE-V1" },
+    "alg": { "const": "RSAPSS-SHA256" },
+    "kid": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "payloadB64": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "minLength": 16 },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "minLength": 340 },
+    "serverKeyCert": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object" }
+      ]
+    }
+  }
+}

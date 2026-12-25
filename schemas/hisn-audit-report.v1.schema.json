@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-audit-report.v1.schema.json",
+  "title": "HISN Pre-Protection Security & Clean Code Audit Report v1",
+  "description": "Machine-readable audit contract supporting dual-axis gate decisions (protectionGate + productRisk -> overallDecision), Mode S secure-code-only checks, anti-oracle redacted findings, stable findingIds, and explicit NOT_ASSESSED tracking.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "toolVersion",
+    "rulesetVersion",
+    "auditedAtUtc",
+    "projectName",
+    "projectMode",
+    "scope",
+    "scaMode",
+    "osvSnapshotDateUtc",
+    "releaseDir",
+    "detectedStacks",
+    "targetFingerprint",
+    "coverage",
+    "protectionGate",
+    "productRisk",
+    "codeHygieneStatus",
+    "overallDecision",
+    "summary",
+    "findings",
+    "suppressions",
+    "rulesNotApplicable",
+    "rulesNotAssessed",
+    "limitations",
+    "ownerQuestionnaire",
+    "manualReviewChecklist",
+    "protectionSurface"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "toolVersion": { "type": "string", "minLength": 1 },
+    "rulesetVersion": { "type": "string", "minLength": 1 },
+    "auditedAtUtc": { "type": "string", "format": "date-time" },
+    "projectName": { "type": "string", "minLength": 1 },
+    "projectMode": { "type": "string", "enum": ["greenfield", "retrofit"] },
+    "scope": { "type": "string", "enum": ["full", "protection-only", "secure-code-only"] },
+    "scaMode": { "type": "string", "enum": ["passive", "active", "not_run"] },
+    "osvSnapshotDateUtc": {
+      "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }]
+    },
+    "releaseDir": {
+      "oneOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }]
+    },
+    "detectedStacks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "targetFingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gitCommit", "isDirty", "rootHash"],
+      "properties": {
+        "gitCommit": { "oneOf": [{ "type": "string" }, { "type": "null" }] },
+        "isDirty": { "oneOf": [{ "type": "boolean" }, { "type": "null" }] },
+        "rootHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filesScanned", "filesSkipped", "bytesScanned", "skipReasons", "durationMs"],
+      "properties": {
+        "filesScanned": { "type": "integer", "minimum": 0 },
+        "filesSkipped": { "type": "integer", "minimum": 0 },
+        "bytesScanned": { "type": "integer", "minimum": 0 },
+        "skipReasons": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "durationMs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "protectionGate": { "type": "string", "enum": ["GO", "FIX-FIRST", "BLOCK", "N/A"] },
+    "productRisk": { "type": "string", "enum": ["Critical", "High", "Medium", "Low", "None", "NOT_ASSESSED"] },
+    "codeHygieneStatus": { "type": "string", "enum": ["CLEAN", "NEEDS_CLEANUP", "NOT_ASSESSED"] },
+    "overallDecision": { "type": "string", "enum": ["GO", "FIX-FIRST", "BLOCK"] },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["totalFindings", "dedupedRootCauses", "bySeverity", "byLayer"],
+      "properties": {
+        "totalFindings": { "type": "integer", "minimum": 0 },
+        "dedupedRootCauses": { "type": "integer", "minimum": 0 },
+        "bySeverity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["Critical", "High", "Medium", "Low", "Info"],
+          "properties": {
+            "Critical": { "type": "integer", "minimum": 0 },
+            "High": { "type": "integer", "minimum": 0 },
+            "Medium": { "type": "integer", "minimum": 0 },
+            "Low": { "type": "integer", "minimum": 0 },
+            "Info": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "byLayer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["SEC", "APP", "CLEAN", "HISN", "SCA"],
+          "properties": {
+            "SEC": { "type": "integer", "minimum": 0 },
+            "APP": { "type": "integer", "minimum": 0 },
+            "CLEAN": { "type": "integer", "minimum": 0 },
+            "HISN": { "type": "integer", "minimum": 0 },
+            "SCA": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "findingId",
+          "ruleId",
+          "layer",
+          "severity",
+          "confidence",
+          "mapsTo",
+          "filePath",
+          "semanticAnchor",
+          "lineNumber",
+          "redactedEvidence",
+          "impact",
+          "remediationSteps",
+          "executionDirective",
+          "verificationCheck"
+        ],
+        "properties": {
+          "findingId": { "type": "string", "pattern": "^[0-9a-f]{16,64}$" },
+          "ruleId": { "type": "string", "pattern": "^((SEC|APP|CLEAN)-[0-9]{2}|HISN-A[0-9]{2})$" },
+          "layer": { "type": "string", "enum": ["SEC", "APP", "CLEAN", "HISN", "SCA"] },
+          "severity": { "type": "string", "enum": ["Critical", "High", "Medium", "Low", "Info"] },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "mapsTo": { "type": "array", "items": { "type": "string" } },
+          "filePath": { "type": "string", "minLength": 1 },
+          "semanticAnchor": { "type": "string", "minLength": 1 },
+          "lineNumber": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+          "redactedEvidence": { "type": "string", "minLength": 1 },
+          "impact": { "type": "string", "minLength": 1 },
+          "remediationSteps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "executionDirective": { "type": "string", "minLength": 1 },
+          "verificationCheck": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "suppressions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ruleId", "path", "reason", "expiresOn", "status"],
+        "properties": {
+          "ruleId": { "type": "string" },
+          "path": { "type": "string" },
+          "reason": { "type": "string", "minLength": 5 },
+          "expiresOn": { "type": "string", "format": "date" },
+          "status": { "type": "string", "enum": ["active", "expired", "rejected_high_severity"] }
+        }
+      }
+    },
+    "rulesNotApplicable": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ruleId", "reason"],
+        "properties": {
+          "ruleId": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "rulesNotAssessed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ruleId", "reason"],
+        "properties": {
+          "ruleId": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "ownerQuestionnaire": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "question", "status", "answer"],
+        "properties": {
+          "id": { "type": "string" },
+          "question": { "type": "string" },
+          "status": { "type": "string", "enum": ["ANSWERED", "PENDING", "N/A"] },
+          "answer": { "oneOf": [{ "type": "string" }, { "type": "null" }] }
+        }
+      }
+    },
+    "manualReviewChecklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "item", "status", "notes"],
+        "properties": {
+          "id": { "type": "string" },
+          "item": { "type": "string" },
+          "status": { "type": "string", "enum": ["PASS", "FAIL", "N/A", "PENDING"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "protectionSurface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protectedOperations", "alwaysAllowedOperations", "bypassRisks"],
+      "properties": {
+        "protectedOperations": { "type": "array", "items": { "type": "string" } },
+        "alwaysAllowedOperations": { "type": "array", "items": { "type": "string" } },
+        "bypassRisks": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

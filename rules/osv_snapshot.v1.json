@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "snapshotDateUtc": "2026-12-25T00:00:00Z",
+  "source": "HISN local offline OSV seed snapshot (update periodically from OSV.dev)",
+  "advisories": [
+    {
+      "id": "GHSA-8g4q-xg66-9fp4",
+      "ecosystem": "NuGet",
+      "package": "System.Text.Json",
+      "vulnerableBelow": "8.0.5",
+      "severity": "High",
+      "summary": "Denial of Service vulnerability in System.Text.Json < 8.0.5"
+    },
+    {
+      "id": "GHSA-5crp-9r3c-p9vr",
+      "ecosystem": "NuGet",
+      "package": "Newtonsoft.Json",
+      "vulnerableBelow": "13.0.1",
+      "severity": "High",
+      "summary": "Improper Handling of Exceptional Conditions in Newtonsoft.Json < 13.0.1"
+    },
+    {
+      "id": "GHSA-h4gh-qq45-vh27",
+      "ecosystem": "PyPI",
+      "package": "cryptography",
+      "vulnerableBelow": "43.0.1",
+      "severity": "High",
+      "summary": "Vulnerable OpenSSL / certificate handling in cryptography < 43.0.1"
+    },
+    {
+      "id": "GHSA-4r4m-qw57-chr8",
+      "ecosystem": "PyPI",
+      "package": "pyyaml",
+      "vulnerableBelow": "5.4",
+      "severity": "Critical",
+      "summary": "Arbitrary code execution via full_load/load in PyYAML < 5.4"
+    },
+    {
+      "id": "GHSA-35jh-r3h4-6jhm",
+      "ecosystem": "npm",
+      "package": "lodash",
+      "vulnerableBelow": "4.17.21",
+      "severity": "High",
+      "summary": "Command injection in lodash < 4.17.21"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "locales": {
+    "en": {
+      "status_activated": "Activated",
+      "status_not_activated": "Not Activated",
+      "status_expired": "License Expired",
+      "status_not_yet_valid": "License Not Yet Valid",
+      "status_machine_mismatch": "License Does Not Match This Device",
+      "status_clock_tampered": "System Clock Tampering Detected — Contact Support for Unlock Code",
+      "status_owner_unprotected": "Owner Unprotected Build (Do Not Distribute)",
+      "btn_copy_request": "Copy Device Request Code",
+      "btn_import_file": "Import License File",
+      "btn_paste_code": "Paste Activation Code",
+      "btn_apply_unlock": "Apply Clock Unlock Code",
+      "msg_activation_required": "This operation requires an active license. Copy your Device Request Code and send it to the publisher to receive your activation file or code. Your existing project files remain accessible."
+    },
+    "ar": {
+      "status_activated": "مُفعَّل",
+      "status_not_activated": "غير مُفعَّل",
+      "status_expired": "انتهت صلاحية الترخيص",
+      "status_not_yet_valid": "الترخيص غير سارٍ بعد",
+      "status_machine_mismatch": "الترخيص غير مطابق لهذا الجهاز",
+      "status_clock_tampered": "تم رصد تلاعب في ساعة النظام — تواصل مع الدعم للحصول على كود فك القفل",
+      "status_owner_unprotected": "نسخة المالك غير المحمية (للاستخدام الداخلي فقط)",
+      "btn_copy_request": "نسخ كود طلب التفعيل للجهاز",
+      "btn_import_file": "استيراد ملف الترخيص",
+      "btn_paste_code": "لصق كود التفعيل",
+      "btn_apply_unlock": "تطبيق كود فك قفل الساعة",
+      "msg_activation_required": "تتطلب هذه العملية ترخيصًا ساريًا. انسخ كود طلب التفعيل وأرسله إلى المطور للحصول على ملف أو كود التفعيل. تظل ملفاتك ومشاريعك الحالية قابلة للفتح والتصدير دائمًا."
+    }
+  }
+}

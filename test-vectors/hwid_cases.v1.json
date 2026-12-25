@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "productId": "HISN.TestProduct",
+  "normalizationCases": [
+    {
+      "raw": "  abc-123  def  ",
+      "expectedNormalized": "ABC-123 DEF"
+    },
+    {
+      "raw": "Default string",
+      "expectedNormalized": null
+    },
+    {
+      "raw": "To Be Filled By O.E.M.",
+      "expectedNormalized": null
+    },
+    {
+      "raw": "00000000-0000-0000-0000-000000000000",
+      "expectedNormalized": null
+    },
+    {
+      "raw": "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF",
+      "expectedNormalized": null
+    },
+    {
+      "raw": "00000000",
+      "expectedNormalized": null
+    },
+    {
+      "raw": "111",
+      "expectedNormalized": null
+    },
+    {
+      "raw": "None",
+      "expectedNormalized": null
+    },
+    {
+      "raw": "S5P2NJ0R401234X",
+      "expectedNormalized": "S5P2NJ0R401234X"
+    }
+  ],
+  "referenceProfiles": {
+    "full4": {
+      "raw": {
+        "a": "  4c4c4544-0053-4210-8038-b5c04f583233  ",
+        "b": "d8f1a2c3-4b5e-6789-abcd-ef0123456789",
+        "c": "BFEBFBFF000906EA",
+        "d": "S5P2NJ0R401234X"
+      },
+      "hwidVersion": "v1",
+      "components": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "availableCount": 4,
+      "hwidHash": "1c3700a8508e65fea30d316b555b9267090577849bcabec414825f8bf29c28c6",
+      "displayCode": "HISN-V1-1C37-00A8-508E-65FE"
+    },
+    "noAnchorOEM": {
+      "raw": {
+        "a": "To Be Filled By O.E.M.",
+        "b": "d8f1a2c3-4b5e-6789-abcd-ef0123456789",
+        "c": "BFEBFBFF000906EA",
+        "d": "S5P2NJ0R401234X"
+      },
+      "hwidVersion": "v1",
+      "components": {
+        "a": null,
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "availableCount": 3,
+      "hwidHash": "d92182b788a739cc6d92c3d659fcf8341a6ccaea6717e21235a7b333df657eda",
+      "displayCode": "HISN-V1-D921-82B7-88A7-39CC"
+    }
+  },
+  "matchCases": [
+    {
+      "id": "HW-01",
+      "description": "Exact match all 4 (anchored_v1)",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "expectedMatch": true,
+      "expectedStatus": "MatchedAnchored"
+    },
+    {
+      "id": "HW-02",
+      "description": "Disk replaced (a+b+c match, anchored_v1)",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "dd533401ffb3a49f7c6ceaa99f47a4d5c417ecbe7f5c0e23090d19528a473926"
+      },
+      "expectedMatch": true,
+      "expectedStatus": "MatchedAnchored"
+    },
+    {
+      "id": "HW-03",
+      "description": "Windows reinstalled (a+c+d match, anchored_v1)",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "647357eb1ef7f9029467917944d346bd941dffb0a4bd3ca34e05881178e19493",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "expectedMatch": true,
+      "expectedStatus": "MatchedAnchored"
+    },
+    {
+      "id": "HW-04",
+      "description": "Motherboard replaced (b+c+d match, anchored_v1)",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "51cf0d39ec7efa5682966b93092b41dfa00ced6cad4da6984b7b3036a1c727e3",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "expectedMatch": true,
+      "expectedStatus": "MatchedBoardSwapBCD"
+    },
+    {
+      "id": "HW-05",
+      "description": "Anchor + CPU match after OS+disk change (anchored_v1)",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "c8d646306d08198aefab224b9a5abab820a8978f008939063fdb3169e970819b",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "9f36c12bbfe9515b68f61961125967972df0bb0df7b82411d8c3568d31c58201"
+      },
+      "expectedMatch": true,
+      "expectedStatus": "MatchedAnchored"
+    },
+    {
+      "id": "HW-06",
+      "description": "Only anchor matches, b+c+d all differ (anchored_v1)",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "c8d646306d08198aefab224b9a5abab820a8978f008939063fdb3169e970819b",
+        "c": "5b7a2499712b5e694e643296a2740509206d7d2e51d589f373f4d328ceb8a8fa",
+        "d": "9f36c12bbfe9515b68f61961125967972df0bb0df7b82411d8c3568d31c58201"
+      },
+      "expectedMatch": false,
+      "expectedStatus": "MachineMismatch"
+    },
+    {
+      "id": "HW-07",
+      "description": "Completely different PC (anchored_v1)",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "51cf0d39ec7efa5682966b93092b41dfa00ced6cad4da6984b7b3036a1c727e3",
+        "b": "c8d646306d08198aefab224b9a5abab820a8978f008939063fdb3169e970819b",
+        "c": "5b7a2499712b5e694e643296a2740509206d7d2e51d589f373f4d328ceb8a8fa",
+        "d": "9f36c12bbfe9515b68f61961125967972df0bb0df7b82411d8c3568d31c58201"
+      },
+      "expectedMatch": false,
+      "expectedStatus": "MachineMismatch"
+    },
+    {
+      "id": "HW-08",
+      "description": "No anchor at issuance, b+c+d match (anchored_v1)",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": null,
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "expectedMatch": true,
+      "expectedStatus": "MatchedNoAnchorBCD"
+    },
+    {
+      "id": "HW-09",
+      "description": "No anchor at issuance, disk changed -> must fail",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": null,
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "dd533401ffb3a49f7c6ceaa99f47a4d5c417ecbe7f5c0e23090d19528a473926"
+      },
+      "expectedMatch": false,
+      "expectedStatus": "MachineMismatch"
+    },
+    {
+      "id": "HW-10",
+      "description": "Strict exact 4/4 match",
+      "policy": "strict",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "expectedMatch": true,
+      "expectedStatus": "MatchedStrict"
+    },
+    {
+      "id": "HW-11",
+      "description": "Strict rejects single disk swap",
+      "policy": "strict",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "dd533401ffb3a49f7c6ceaa99f47a4d5c417ecbe7f5c0e23090d19528a473926"
+      },
+      "expectedMatch": false,
+      "expectedStatus": "MachineMismatch"
+    },
+    {
+      "id": "HW-12",
+      "description": "Issuance with <3 signals rejected",
+      "policy": "anchored_v1",
+      "issued": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": null,
+        "d": null
+      },
+      "current": {
+        "a": "99203285c419068bac6d151f69cdf9cc01f7b5faa476f0a634f68441a7c849b8",
+        "b": "ff0c8b115f1094526af5b78a984d45f0beb51c1e77d8c836c46b08a9cf547c5c",
+        "c": "596ed8bcb77e888bf3ca423fe286141be90aef497485d3b1b77aefa11cf944f5",
+        "d": "fa22a9298cfe4628f6a293e535128dcd7a2c758bb6f0bc52e9d5321d93acec34"
+      },
+      "expectedMatch": false,
+      "expectedStatus": "InsufficientHwidSignals"
+    }
+  ]
+}

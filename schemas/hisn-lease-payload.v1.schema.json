@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-lease-payload.v1.schema.json",
+  "title": "HISN Online Lease Payload v1",
+  "description": "Payload inside HISN-LEASE-V1 supporting Hybrid (requires licenseId), Subscription, Trial, and Floating seats.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "leaseId",
+    "activationId",
+    "entitlementId",
+    "licenseId",
+    "productId",
+    "planId",
+    "licenseMode",
+    "hwidVersion",
+    "hwidMatchPolicy",
+    "hwidComponents",
+    "features",
+    "issuedAtUtc",
+    "notBeforeUtc",
+    "leaseExpiresAtUtc",
+    "graceEndsAtUtc",
+    "subscriptionEndsAtUtc",
+    "revocationSeq",
+    "nonce"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "leaseId": { "type": "string", "minLength": 8, "maxLength": 128 },
+    "activationId": { "type": "string", "minLength": 8, "maxLength": 128 },
+    "entitlementId": { "type": "string", "minLength": 8, "maxLength": 128 },
+    "licenseId": {
+      "oneOf": [
+        { "type": "string", "minLength": 8, "maxLength": 128 },
+        { "type": "null" }
+      ],
+      "description": "Mandatory for Hybrid mode and must match schemaVersion 2 offline licenseId; null for pure Subscription."
+    },
+    "productId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{2,64}$" },
+    "planId": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "licenseMode": { "type": "string", "enum": ["Hybrid", "Subscription", "Trial", "Floating"] },
+    "hwidVersion": { "const": "v1" },
+    "hwidMatchPolicy": { "type": "string", "enum": ["anchored_v1", "strict"] },
+    "hwidComponents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "a": { "oneOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }] },
+        "b": { "oneOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }] },
+        "c": { "oneOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }] },
+        "d": { "oneOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }] }
+      }
+    },
+    "features": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "edition": { "type": "string" },
+    "issuedAtUtc": { "type": "string", "format": "date-time" },
+    "notBeforeUtc": { "type": "string", "format": "date-time" },
+    "leaseExpiresAtUtc": { "type": "string", "format": "date-time" },
+    "graceEndsAtUtc": { "type": "string", "format": "date-time" },
+    "subscriptionEndsAtUtc": { "oneOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
+    "revocationSeq": { "type": "integer", "minimum": 0 },
+    "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,128}$" },
+    "minAppVersion": { "oneOf": [{ "type": "string" }, { "type": "null" }] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "licenseMode": { "const": "Hybrid" } } },
+      "then": { "properties": { "licenseId": { "type": "string", "minLength": 8 } } }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-deny.v1.schema.json",
+  "title": "HISN Signed Immediate Denial Proof v1 (HISN-DENY-V1)",
+  "description": "Cryptographic proof returned alongside HTTP 403 when revoking a specific activation/entitlement. Signing input: UTF8('HISN-DENY-V1|' + alg + '|' + kid + '|' + payloadB64). Unsigned API errors MUST NEVER transition a client to Revoked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "alg", "kid", "payloadB64", "signature"],
+  "properties": {
+    "format": { "const": "HISN-DENY-V1" },
+    "alg": { "const": "RSAPSS-SHA256" },
+    "kid": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "payloadB64": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "minLength": 16 },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "minLength": 340 },
+    "serverKeyCert": {
+      "oneOf": [{ "type": "null" }, { "type": "object" }]
+    }
+  },
+  "$defs": {
+    "denyPayload": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["schemaVersion", "activationId", "licenseId", "reason", "nonce", "issuedAtUtc"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "activationId": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "licenseId": {
+          "oneOf": [{ "type": "string", "minLength": 8, "maxLength": 128 }, { "type": "null" }]
+        },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nonce": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,128}$" },
+        "issuedAtUtc": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

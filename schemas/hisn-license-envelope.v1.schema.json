@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-license-envelope.v1.schema.json",
+  "title": "HISN License Envelope v1 (HISN-LIC-V1)",
+  "description": "Closed signed license envelope for HISN v1. Signing input is UTF8('HISN-LIC-V1|' + alg + '|' + kid + '|' + payloadB64) using RSA-PSS-SHA256 (MGF1-SHA256, saltLength=32). Compact paste form is HISN1.RP256.<kid>.<payloadB64>.<signature>.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "alg",
+    "kid",
+    "payloadB64",
+    "signature"
+  ],
+  "properties": {
+    "format": {
+      "const": "HISN-LIC-V1",
+      "description": "Envelope format identifier."
+    },
+    "alg": {
+      "const": "RSAPSS-SHA256",
+      "description": "Pinned V1 signature algorithm (RSA-PSS with SHA-256, MGF1-SHA256, saltLength=32)."
+    },
+    "kid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "description": "First 16 lowercase hex chars of SHA-256(SubjectPublicKeyInfo DER)."
+    },
+    "payloadB64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 16,
+      "description": "Unpadded Base64Url encoding of UTF-8 JSON license payload."
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 340,
+      "description": "Unpadded Base64Url RSA-PSS-SHA256 signature (256 bytes / 342 chars for RSA-2048; 512 bytes / 683 chars for RSA-4096)."
+    }
+  }
+}

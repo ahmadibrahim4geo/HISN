@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-unlock.v1.schema.json",
+  "title": "HISN Clock Guard Unlock Token v1 (HISN-UNLOCK-V1)",
+  "description": "Single-use signed unlock code HISNU1.RP256.<kid>.<payloadB64>.<signature>. Signing input is UTF8('HISN-UNLOCK-V1|' + alg + '|' + kid + '|' + payloadB64).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "alg",
+    "kid",
+    "payloadB64",
+    "signature"
+  ],
+  "properties": {
+    "format": {
+      "const": "HISN-UNLOCK-V1"
+    },
+    "alg": {
+      "const": "RSAPSS-SHA256"
+    },
+    "kid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "payloadB64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 16
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 340
+    }
+  },
+  "$defs": {
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nullableSha256Hex": {
+      "oneOf": [
+        { "$ref": "#/$defs/sha256Hex" },
+        { "type": "null" }
+      ]
+    },
+    "unlockPayload": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "schemaVersion",
+        "licenseId",
+        "hwidComponents",
+        "nonce",
+        "issuedAtUtc"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "licenseId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{8,128}$"
+        },
+        "hwidComponents": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "a": { "$ref": "#/$defs/nullableSha256Hex" },
+            "b": { "$ref": "#/$defs/nullableSha256Hex" },
+            "c": { "$ref": "#/$defs/nullableSha256Hex" },
+            "d": { "$ref": "#/$defs/nullableSha256Hex" }
+          },
+          "anyOf": [
+            { "required": ["a", "b", "c"], "properties": { "a": { "$ref": "#/$defs/sha256Hex" }, "b": { "$ref": "#/$defs/sha256Hex" }, "c": { "$ref": "#/$defs/sha256Hex" } } },
+            { "required": ["a", "b", "d"], "properties": { "a": { "$ref": "#/$defs/sha256Hex" }, "b": { "$ref": "#/$defs/sha256Hex" }, "d": { "$ref": "#/$defs/sha256Hex" } } },
+            { "required": ["a", "c", "d"], "properties": { "a": { "$ref": "#/$defs/sha256Hex" }, "c": { "$ref": "#/$defs/sha256Hex" }, "d": { "$ref": "#/$defs/sha256Hex" } } },
+            { "required": ["b", "c", "d"], "properties": { "b": { "$ref": "#/$defs/sha256Hex" }, "c": { "$ref": "#/$defs/sha256Hex" }, "d": { "$ref": "#/$defs/sha256Hex" } } }
+          ]
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{16,128}$",
+          "description": "Must match the pending client unlock request nonce and be marked consumed immediately upon use."
+        },
+        "issuedAtUtc": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

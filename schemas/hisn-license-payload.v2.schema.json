@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hisn.local/schemas/hisn-license-payload.v2.schema.json",
+  "title": "HISN Hybrid License Payload v2 (schemaVersion 2)",
+  "description": "Offline-signed Hybrid perpetual license (signed ONLY by owner_offline / offline_root). Extends v1 with onlinePolicy for periodic lease checks and VerificationPending offline continuity. Pure v1 clients MUST reject schemaVersion 2 fail-closed.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "productId",
+    "productName",
+    "publisher",
+    "licenseId",
+    "licenseType",
+    "hwidVersion",
+    "hwidMatchPolicy",
+    "hwidHash",
+    "hwidComponents",
+    "issuedAtUtc",
+    "notBeforeUtc",
+    "expiresAtUtc",
+    "features",
+    "customer",
+    "onlinePolicy"
+  ],
+  "$defs": {
+    "sha256Hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "nullableSha256Hex": { "oneOf": [{ "$ref": "#/$defs/sha256Hex" }, { "type": "null" }] }
+  },
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "productId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{2,64}$" },
+    "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "publisher": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "licenseId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{8,128}$" },
+    "licenseType": { "const": "Perpetual" },
+    "hwidVersion": { "const": "v1" },
+    "hwidMatchPolicy": { "type": "string", "enum": ["anchored_v1", "strict"] },
+    "hwidHash": { "$ref": "#/$defs/sha256Hex" },
+    "hwidComponents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "a": { "$ref": "#/$defs/nullableSha256Hex" },
+        "b": { "$ref": "#/$defs/nullableSha256Hex" },
+        "c": { "$ref": "#/$defs/nullableSha256Hex" },
+        "d": { "$ref": "#/$defs/nullableSha256Hex" }
+      }
+    },
+    "issuedAtUtc": { "type": "string", "format": "date-time" },
+    "notBeforeUtc": { "type": "string", "format": "date-time" },
+    "expiresAtUtc": { "type": "null" },
+    "minAppVersion": { "oneOf": [{ "type": "string" }, { "type": "null" }] },
+    "maxAppMajorVersion": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+    "features": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "edition": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "customer": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "email": { "type": "string", "maxLength": 254 },
+        "organization": { "type": "string", "maxLength": 160 }
+      }
+    },
+    "notes": { "type": "string", "maxLength": 1000 },
+    "onlinePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "checkIntervalDays", "graceDays", "requireInitialActivation"],
+      "properties": {
+        "mode": { "const": "hybrid_check" },
+        "checkIntervalDays": { "type": "integer", "minimum": 1, "maximum": 365 },
+        "graceDays": { "type": "integer", "minimum": 1, "maximum": 365 },
+        "requireInitialActivation": { "type": "boolean" },
+        "apiBaseUrlOverride": {
+          "oneOf": [
+            { "type": "string", "pattern": "^https://.+" },
+            { "type": "null" }
+          ]
+        }
+      }
+    }
+  }
+}
