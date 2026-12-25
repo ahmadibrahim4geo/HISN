@@ -1,5 +1,10 @@
-# حِصْن | HISN — Hardware Identity & Secure eNablement
-**Software Protection, Licensing & Secure Clean Code Engineering Skill (v1.2.0)**
+# حِصْن | HISN — Hardening, Identity, Security & Network-aware Licensing
+**منظومة تحصين البرمجيات وتأمينها وإدارة تراخيصها (v1.2.0)**
+
+- **H — Hardening:** Software hardening & tamper-resistant build/content protection (تحصين البرمجيات).
+- **I — Identity:** Privacy-preserving device & user identity verification (`HISN-HWID-V1`, `OAuth2 + PKCE`) (التحقق من هوية الجهاز والمستخدم).
+- **S — Security:** Pre-protection security auditing, secret redaction, and clean/safe coding (`Mode S` / `Gate 0`) (الأمن البرمجي وفحص الثغرات).
+- **N — Network-aware Licensing:** Offline hardware-locked, Hybrid, and Online licensing & activation (إدارة التراخيص والتفعيل مع الاتصال بالإنترنت أو بدونه).
 
 `HISN` is a **model- and agent-agnostic** engineering skill following the open **Agent Skills (`SKILL.md`)** and **`AGENTS.md`** standards. It works identically across **any AI model or coding agent**:
 - **Coding Agents & IDEs:** Anthropic **Claude Code** (`CLAUDE.md` / `~/.claude/skills`), OpenAI **Codex** (`AGENTS.md` / `~/.codex/skills`), **Universal Standard** (`~/.agents/skills`), Google **Antigravity / Gemini CLI**, **OpenCode**, **Cursor**, **GitHub Copilot**, **Windsurf**, **Cline / Roo Code / Aider**, or any custom agent directory.

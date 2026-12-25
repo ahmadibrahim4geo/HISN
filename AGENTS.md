@@ -1,4 +1,5 @@
 # AGENTS.md — Universal AI Agent Instructions for حِصْن | HISN
+**Hardening, Identity, Security & Network-aware Licensing** — *منظومة تحصين البرمجيات وتأمينها وإدارة تراخيصها*
 
 > **Model- & Agent-Agnostic Entrypoint:** This file follows the open `AGENTS.md` / Agent Skills standard so **any AI model or coding agent** (OpenAI Codex, Anthropic Claude Code, Google Gemini / Antigravity, OpenCode, Cursor, GitHub Copilot, Windsurf, Cline, Roo Code, Aider, or any custom/local LLM) can execute HISN with identical security discipline.
 

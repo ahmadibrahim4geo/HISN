@@ -1,5 +1,5 @@
 # خطة بناء مهارة حِصْن | HISN (الإصدار 2.1 — مراجعة التوافق والنطاق)
-## Hardware Identity & Secure eNablement — Software Protection & Licensing
+## Hardening, Identity, Security & Network-aware Licensing — منظومة تحصين البرمجيات وتأمينها وإدارة تراخيصها
 
 > [!IMPORTANT]
 > **الهدف الاستراتيجي:** بناء مهارة هندسية متكاملة ومُختبَرة عبر اللغات داخل `D:\My Software\Skills\HISN` تمكّن أي وكيل ذكي (Antigravity / OpenCode / Claude / Cursor) من **تصميم، وتنفيذ، وفحص، وإصلاح، وتغليف** أنظمة حماية وترخيص البرمجيات المرتبطة بالجهاز أوفلاين (`Hardware-Locked Offline Licensing`) بمعيار أمني موحّد يعالج كافة العيوب الواقعية المكتشفة في المشاريع المرجعية، مع متجهات اختبار ذهبية (`test-vectors/`) تثبت التوافق البايتي بين .NET وPython وNode.js وPowerShell.
@@ -10,9 +10,9 @@
 
 | البند | القيمة المعتمدة (v2.1) |
 |---|---|
-| **الاسم العربي / الإنجليزي** | حِصْن \| **HISN** |
-| **الاختصار** | **H**ardware **I**dentity & **S**ecure e**N**ablement |
-| **الاسم الوظيفي** | Software Protection & Licensing |
+| **الاسم العربي / الإنجليزي** | حِصْن \| **HISN** — منظومة تحصين البرمجيات وتأمينها وإدارة تراخيصها |
+| **الاختصار** | **H**ardening, **I**dentity, **S**ecurity & **N**etwork-aware Licensing<br>• **H — Hardening:** تحصين البرمجيات<br>• **I — Identity:** التحقق من هوية الجهاز والمستخدم<br>• **S — Security:** الأمن البرمجي وفحص الثغرات<br>• **N — Network-aware Licensing:** إدارة التراخيص والتفعيل مع الاتصال بالإنترنت أو بدونه |
+| **الاسم الوظيفي** | Software Hardening, Security Auditing & Network-aware Licensing |
 | **الاسم البرمجي (Skill Slug)** | `hisn` (مع وصف ثنائي اللغة AR/EN وكلمات تفعيل صريحة وحدود "لا تستخدم عندما...") |
 | **النموذج الأساسي** | Hardware-Locked Offline Licensing (دائم / مؤقت / تجريبي، موقّع رقميًا، بدون إنترنت) |
 | **خوارزمية V1 الموحدة** | **`RSA-PSS-SHA256`** بمفتاح 2048 بت (4096 اختياريًا)، مع **`MGF1-SHA256` و`saltLength = 32` إلزاميًا** في كل المنصات. .NET وNode.js يستخدمان المكتبات المدمجة (**`RSACng`** على `net48`)، وPython يعتمد على حزمة `cryptography`. في Node يُمرَّر `saltLength: 32` صراحةً، وفي Python `salt_length=32`. تُؤجَّل `Ed25519` إلى ملف تعريف اختياري لاحق. |

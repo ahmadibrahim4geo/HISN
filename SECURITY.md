@@ -1,6 +1,6 @@
 # HISN Security Policy (`SECURITY.md`)
 
-**Product:** حِصْن | HISN — Hardware Identity & Secure eNablement  
+**Product:** حِصْن | HISN — Hardening, Identity, Security & Network-aware Licensing (منظومة تحصين البرمجيات وتأمينها وإدارة تراخيصها)  
 **Version:** 1.2.0
 
 ---

@@ -1,8 +1,8 @@
 ---
 name: hisn
 description: >-
-  حِصْن | HISN (Hardware Identity & Secure eNablement) — Software Protection,
-  Licensing & Secure Clean Code Engineering. Use when the user asks to add
+  حِصْن | HISN (Hardening, Identity, Security & Network-aware Licensing — منظومة
+  تحصين البرمجيات وتأمينها وإدارة تراخيصها). Use when the user asks to add
   hardware-locked offline licensing or activation to desktop apps or plugins
   (.NET 10/8/net48, AutoCAD/Civil 3D/ArcMap, Python, Node/Electron), build an
   owner License Manager and encrypted key vault, audit a codebase for security
@@ -20,7 +20,13 @@ compatibility: >-
   GitHub Copilot, Windsurf, Cline/Roo, or any LLM via SKILL.md / AGENTS.md.
 ---
 
-# حِصْن | HISN — Hardware Identity & Secure eNablement
+# حِصْن | HISN — Hardening, Identity, Security & Network-aware Licensing
+**منظومة تحصين البرمجيات وتأمينها وإدارة تراخيصها**
+
+- **H — Hardening:** تحصين البرمجيات.
+- **I — Identity:** التحقق من هوية الجهاز والمستخدم.
+- **S — Security:** الأمن البرمجي وفحص الثغرات.
+- **N — Network-aware Licensing:** إدارة التراخيص والتفعيل مع الاتصال بالإنترنت أو بدونه.
 
 ## 1. Unified Operating Flow (Mandatory Gate 0 + Track Router)
 

@@ -1,6 +1,6 @@
 # HISN Threat Model (`THREAT_MODEL.md`)
 
-**Product:** حِصْن | HISN — Hardware Identity & Secure eNablement (Software Protection & Licensing)  
+**Product:** حِصْن | HISN — Hardening, Identity, Security & Network-aware Licensing (منظومة تحصين البرمجيات وتأمينها وإدارة تراخيصها)  
 **Spec Version:** v1.0 (Aligned with Master Plan v2.1, Online Plan v1.0, Pre-Protection Audit Plan v1.0)
 
 ---
